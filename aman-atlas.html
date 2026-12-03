@@ -1,0 +1,121 @@
+<center> <br>
+<h1>ⴰⵎⴰⵏ ⴰⵟⵍⴰⵙ  Ai navigateur</h1>  <br>
+</h2>open source windows et linux</h2> <br>
+<img src="https://chatmbr.net/capture.png" width="550px" alt="aman atlas ai browser" > <br>
+<p width="550px" >
+Nouvelle v2.06 de ⴰⵎⴰⵏ ⴰⵟⵍⴰⵙ Ai navigator avec correction et optimisation du code <br> <br>
+<hr>
+pour windows --> <a href="https://drive.proton.me/urls/4SA6PASEMG#my1O7KtjjkL4">ici verssion 2.06 </a> <br> <br>
+et pour linux deb --> <a href="https://drive.proton.me/urls/S86K4ZS1V0#R2by2mhwpUHF">ici verssion linux2.06</a>  <br> <br><hr>
+<br>
+Atlas Rétro 2.0.5 (version 0.2.5) — livrables <br>
+·	AtlasRetro-2.0.5-Windows-32bits.zip : édition Windows 32 bits, <br>
+
+portable (aucune installation). Compatible Windows 7 SP1, 10 et 11, <br>
+
+PC 32 et 64 bits. Décompressez puis double-cliquez <br>
+
+« Atlas Retro.bat ». Détails : LISEZMOI-WINDOWS.txt inclus. <br>
+·	atlas-retro_0.2.5_all.deb : édition Linux (Debian/Ubuntu/Pop!_OS), <br>
+
+installation par « sudo apt install ./atlas-retro_0.2.5_all.deb » <br>
+
+(remplace la 0.2.4, données conservées). <br>
+·	atlas-retro-0.2.5.zip : code source complet de la version 0.2.5 <br>
+
+(Linux, Windows) avec documentation. <br>
+Correctifs 0.2.0 : lecture des MP4 (H.264/AAC), plantage
+ à la fermeture des onglets. <br>
+
+Correctif 0.2.1 : clic droit sur une vidéo HTML5/JWPlayer → <br>
+
+« Lire la vidéo avec le lecteur intégré » (décodeurs du système). <br>
+
+Correctifs 0.2.2 : vidéos automatiques (un clic sur une vignette  <br>
+JW Player / bouton Lecture HTML5 lance la lecture dans le lecteur intégré, <br>
+
+via les décodeurs de Windows) ; ouverture des liens et pages dans le <br>
+
+navigateur externe (YouTube et consœurs). <br>
+
+Correctif 0.2.3 : DÉMARRAGE WINDOWS RÉPARÉ — la 2.0.2 imposait <br>
+
+l'OpenGL « natif » à toutes les machines (plantage avant la fenêtre <br>
+
+sur les pilotes génériques, VM, bureau à distance) ; la 0.2.3 choisit <br>
+
+automatiquement la meilleure accélération (ANGLE → Direct3D sous <br>
+
+Windows, WebGL actif) + lanceurs « OpenGL natif » et « sans OpenGL » ; <br>
+
+toute erreur de démarrage s'affiche et laisse un rapport <br>
+
+%LOCALAPPDATA%\atlas\atlas-erreurs.log. <br>
+
+Correctif 0.2.4 : DÉMARRAGE LINUX RÉPARÉ (paquet .deb) — la PyQt5 des <br>
+
+distributions (Ubuntu 22.04 / Pop!_OS…) exige l'import de <br>
+
+QtWebEngineWidgets AVANT la création du QApplication ; l'import se fait <br>
+
+désormais avant toute création d'instance (vérifié sur une reproduction <br>
+
+exacte de la pile logicielle Ubuntu). <br>
+
+Correctif 0.2.5 : LANCEMENT DES VIDÉOS MP4 (JW Player) RÉPARÉ — <br>
+
+deux verrous empêchaient les vidéos de démarrer : <br>
+1.	Les lecteurs embarqués interrogeaient le moteur AVANT toute requête : <br>
+
+JW Player appelle canPlayType('video/mp4; codecs="avc1…"') et le <br>
+
+Chromium libre répondant « non », il affichait « No playable sources <br>
+
+found » SANS DEMANDER le fichier — l'intercepteur vidéo ne voyait <br>
+
+donc jamais rien. Atlas déclare désormais ces formats « lisibles » <br>
+
+dans chaque page ET chaque iframe (script injecté) : la requête <br>
+
+part, le lecteur intégré prend le relais. <br>
+2.	Si la lecture directe échoue (renvois archive.org, HTTPS rétif à <br>
+
+GStreamer), la vidéo est récupérée par la pile réseau du NAVIGATEUR <br>
+
+(QNetworkAccessManager — redirections suivies, progression affichée) <br>
+
+puis relue en local. <br>
+
+Vérifié bout-en-bout sous Linux (GStreamer) : clic sur une vignette <br>
+
+d'une page JW Player intégrée en iframe → la vidéo démarre dans le <br>
+
+lecteur intégré et se décode réellement (H.264/AAC via <br>
+
+gstreamer1.0-libav). Recommandation nouvelle : paquet <br>
+
+glib-networking (TLS de GStreamer) — installé d'office sur tout <br>
+
+bureau Ubuntu/Pop!_OS. <br>
+NOTE POUR LE SITE cat-ai.neocities.org/izran (propriétaire du site) : <br>
+
+le JW Player 6 de vos pages ignore l'option « startItem » de setup() <br>
+
+et la playlist commence par un lien YouTube que ce lecteur ne sait pas <br>
+
+lancer sous Chromium 83 : la liste s'arrête donc AVANT les MP4. Pour <br>
+
+que le clic sur une vignette lance la bonne vidéo <br>
+
+ouvre la vidéo dans le lecteur intégré (testé). Les liens YouTube de <br>
+
+la playlist restent hors de portée d'un moteur Chromium 83 (lecteur <br>
+
+YouTube trop ancien) : préférez des MP4 pour ces entrées, ou gardez-les <br>
+
+en ouverture externe (clic droit → « Ouvrir dans le navigateur externe »). <br>
+<hr><br>
+Page d'accueil : <br><br>
+<a href="https://www.chatmbr.net/aman-atlas.html"><img src="https://www.chatmbr.net/logo-11.png">visitez la page d'accueil</a> — Licence GPL-3.0. <br><br>
+</p><hr>
+<br>copyleft GPL  2027<br>
