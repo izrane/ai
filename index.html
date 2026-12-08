@@ -2254,6 +2254,18 @@
                     <span class="lsi-sub" data-ar="فيديوهات ومكوتة">izran NaRif ak médiathèque</span>
                 </span>
             </button>
+
+  <button type="button" class="left-sidebar-item"
+                    onclick="closeLeftSidebar(); openIframeModal('https://chatmbr.net/myoffice.html', getI18nTitle('🖨️ My Office', '🖨️ مكتبي  '));">
+                <span class="lsi-icon">🖨️</span>
+                <span class="lsi-text">
+                    <span class="lsi-title" data-ar="مكتبي  ">My Office</span>
+                    <span class="lsi-sub" data-ar="مكتبي  ">My Office Work</span>
+                </span>
+            </button>
+
+
+
       
             <button type="button" class="left-sidebar-item"
                     onclick="closeLeftSidebar(); openIframeModal('https://chatmbr.net/emoji.html', getI18nTitle('🤡 emoji', '🤡 رموز'));">
@@ -2263,6 +2275,16 @@
                     <span class="lsi-sub" data-ar="رموز تعبيرية">emoji gratuites</span>
                 </span>
             </button>
+
+   <button type="button" class="left-sidebar-item"
+                    onclick="closeLeftSidebar(); openIframeModal('https://www.coran.fr/arabe/1', getI18nTitle('🕌 Quran Kareem', '🕌 القرآن الكريم'));">
+                <span class="lsi-icon">🕌</span>
+                <span class="lsi-text">
+                    <span class="lsi-title" data-ar="القرآن الكريم">Quran Kareem</span>
+                    <span class="lsi-sub" data-ar="القرآن الكريم  ">le saint coran complet</span>
+                </span>
+            </button>
+
    <button type="button" class="left-sidebar-item"
                     onclick="closeLeftSidebar(); openIframeModal('https://chatmbr.net/2.html', getI18nTitle('💖 99 Allah Names', '💖 أسماء الله الحسنى'));">
                 <span class="lsi-icon">💖</span>
@@ -2271,6 +2293,8 @@
                     <span class="lsi-sub" data-ar="أسماء الله الحسنى">99 Allah Names</span>
                 </span>
             </button>
+
+
             <button type="button" class="left-sidebar-item"
                     onclick="closeLeftSidebar(); openIframeModal('https://chatmbr.net/1.html', getI18nTitle('📅 addkar sabah', 'أذكار الصباح والمسا'));">
                 <span class="lsi-icon">📅</span>
@@ -2307,14 +2331,33 @@
                     <span class="lsi-sub" data-ar="é-Mail">é-Mail Fabor</span>
                 </span>
             </button>
-                
+              
+            
+   <button type="button" class="left-sidebar-item"
+                    onclick="closeLeftSidebar(); openIframeModal('https://chatmbr.net/var.html', getI18nTitle('🦉inbox', '🦉 إنبوكس  '));">
+                <span class="lsi-icon">🦉</span>
+                <span class="lsi-text">
+                    <span class="lsi-title" data-ar="إنبوكس  ">H-inbox Messennger</span>
+                    <span class="lsi-sub" data-ar="إنبوكس  ">H-inbox Messennger</span>
+                </span>
+            </button>
+
+            
+   <button type="button" class="left-sidebar-item"
+                    onclick="closeLeftSidebar(); openIframeModal('https://chatmbrai.chatango.com/', getI18nTitle('💬 Tchat', '💬 دردشة  '));">
+                <span class="lsi-icon">💬</span>
+                <span class="lsi-text">
+                    <span class="lsi-title" data-ar="دردشة  ">Tchat</span>
+                    <span class="lsi-sub" data-ar="دردشة  ">Tchat online</span>
+                </span>
+            </button>
              
                  <button type="button" class="left-sidebar-item"
-                    onclick="closeLeftSidebar(); openIframeModal('https://i.melodyno.com/', getI18nTitle('📎 linky', '📎 linky'));">
-                <span class="lsi-icon">📎</span>
+                    onclick="closeLeftSidebar(); openIframeModal('https://cat-ai.neocities.org/jeux/', getI18nTitle('🎮 Jeux en ligne', '🎮 ألعاب أونلاين'));">
+                <span class="lsi-icon">🎮</span>
                 <span class="lsi-text">
-                    <span class="lsi-title" data-ar="linky">linky</span>
-                    <span class="lsi-sub" data-ar="linky liens gratis">linky liens gratis</span>
+                    <span class="lsi-title" data-ar=" ألعاب أونلاين">Jeux</span>
+                    <span class="lsi-sub" data-ar="ألعاب أونلاين">Jeux en ligne</span>
                 </span>
             </button>
 
@@ -2483,7 +2526,7 @@
             <div class="header-top">
                 <div class="header-avatar">ⵥ-Ai</div>
                 <div align="left" class="header-info">
-                    <h3 align="left" >izrane</h3>
+                    <h3 align="left" >ChatMBR</h3>
                     <h6 align="left" >❤️ ⵜⴰⵎⴰⵣⵉⵖⵜ</h6></div>
                 <a class='header-btn' href='/' target='_blank' title='Accueil'>🏠</a>
                 <button class="header-btn" id="micBtn" onclick="toggleSTT()" title="Dictée vocale (FR/Tamazight)">
@@ -2494,25 +2537,7 @@
                     <svg id="sunIcon" viewBox="0 0 24 24" style="display:none;"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0-.39.39-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0 .39-.39.39-1.03 0-1.41l-1.06-1.06zm1.06-10.96c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06zM7.05 18.95c.39-.39.39-1.03 0-1.41-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06z"/></svg>
                 </button>
                 <button class="header-btn" onclick="closeModal()">✕</button>
-            </div>  
-            <table>
-                  <tr>
-                    <td><button class="icon-btn iframe-trigger" title="🔍 Web" data-url="https://web.melodyno.com/" data-title="🔍 Web Search  Ai" data-ar-title="🔍 بحث في الويب" data-ar="🔍 بحث">🔍 Web</button></td>
-                    <td><button class="icon-btn iframe-trigger" title="🎨 Tsawer-Ai" data-url="https://cat-ai.neocities.org/tsawer-ai/index.html" data-title="🎨 Tsawer-Ai" data-ar-title="🎨 تساور- Ai 4K" data-ar="🎨 تساور Ai">🎨 Art</button></td>
-                    <td><button class="icon-btn iframe-trigger" title="🎵 Radio inou" data-url="https://chatmbr.net/mazika.html" data-title="🎵 Radio Mazika" data-ar-title="🎵 راديو" data-ar="🎵 راديو">🎵 Radio</button></td>
-                    <td><button class="icon-btn iframe-trigger" title="🎬 Melody ino"  data-url="https://chatmbr.net/oldies/" data-title="🎬 Melody ino" data-ar-title="🎬 ميلودي إينو" data-ar="🎬 ميلودي">🎬 Mélo</button></td>
-                   
-                    <td><button class="icon-btn iframe-trigger" title="🖨️ My Office" data-url="https://chatmbr.net/myoffice.html" data-title="🖨️ My Office" data-ar-title="🖨️ مكتبي" data-ar="🖨️ مكتبي">🖨️ Office</button></td>
-                     </tr>
-                 <tr>
-                     <td><button class="icon-btn iframe-trigger" title="🕌 Quran Kareem" data-url="https://www.coran.fr/arabe/1" data-title="🕌 Quran Kareem" data-ar-title="🕌 القرآن الكريم" data-ar="🕌 القرآن">🕌 Quran</button></td>
-                    <td><button class="icon-btn iframe-trigger" title="🦉 H-Message" data-url="https://chatmbr.net/var.html" data-title="🦉 H-inbox Messennger" data-ar-title="🦉 ه-إنبوكس مؤتمر فيديو" data-ar="🦉 ه-إنبوكس">🦉inbox</button></td>
-
-                    <td><button class="icon-btn iframe-trigger" title="🌍 ⴰⵎⴰⵣⵉⵖ Social" data-url="https://social.melodyno.com//search" data-title="🌍 ⴰⵎⴰⵣⵉⵖ Social" data-ar-title="🌍 أمازيغ الاجتماعية" data-ar="🌍 اجتماعي">🌍Social</button></td>
- <td><button class="icon-btn iframe-trigger" title="💬 Tchat" data-url="https://chatmbrai.chatango.com/" data-title="💬 Tchat" data-ar-title="💬 دردشة" data-ar="💬 دردشة">💬 Tchat</button></td>
-                    <td><button class="icon-btn iframe-trigger" title="🎮 Jeux en ligne" data-url="https://cat-ai.neocities.org/jeux/" data-title="🎮 Jeux" data-ar-title="🎮 ألعاب أونلاين" data-ar="🎮 ألعاب">🎮 Jeux</button></td>
-                </tr>
-            </table>
+            </div> 
         </div>
         <div id="chatBox"></div>
         <div id="chatInputArea">
