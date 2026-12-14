@@ -29,7 +29,7 @@
         // Service Worker intégré (auto-enregistrement)
         if ('serviceWorker' in navigator) {
             const swCode = `
-                const CACHE_NAME = 'izran-ai-v25.9';   // v25.9 : + dico-atlas.js (🍓 Atlas ACF — Zaouiat Ahansal, Haut Atlas — 3 501 entrées fr↔tz, ruban framboise)
+                const CACHE_NAME = 'izran-ai-v25.10';  // v25.10 : + dico-benisnous.js (🌑 Beni Snous — Tlemcen, Algérie + Iznacen/Zkara/Metmata/Figuig — DESTAING 1914 — 74 entrées fr↔tz, ruban noir nuit) · v25.9 : + dico-atlas.js (🍓 Atlas ACF — 3 501 entrées fr↔tz, ruban framboise)
                 const ASSETS = [
  '/',
  'index.html',
@@ -56,6 +56,7 @@
   'dico-canaries.js',        // 🟦 Canaries (Lanzarote) — parler lanzaroteño (json → tableau js) — ruban bleu ciel
  'dico-atlas.js',           // 🍓 Atlas  — Zaouiat Ahansal, Haut Atlas (Atlas Cultural Foundation — 3 501 entrées fr↔tz) — ruban framboise
    'dico-tunisie.js',         // 🩵 Tunisie — substrat amazigh du tunisien (MEJRISSI 2015) — ruban turquoise
+  'dico-benisnous.js',       // 🌑 Beni Snous — Tlemcen, Algérie + Iznacen/Zkara/Metmata/Figuig (DESTAING 1914 — 74 paires de base fr↔tz) — ruban noir nuit
   'i18n-ar.js',              // 🟩 Couche i18n : glossaire + moteur FR→AR des définitions (bilingue)
   'tts-ar.js',               // TTS arabe : prononciation des mots arabes (Web Speech API)
   'ar-input.js',             // 🟩 Saisie arabe : conversion AR→FR pour la recherche bidirectionnelle
@@ -656,6 +657,17 @@
             text-shadow: 0 1px 0 rgba(255, 255, 255, 0.4);
             border: 1px solid #ad1457;
             box-shadow: inset 0 1px 1px rgba(255,255,255,0.7), inset 0 -1px 1px rgba(80,0,30,0.35), 0 0 6px rgba(216,27,96,0.6);
+            opacity: 1;
+            font-weight: 700;
+        }
+
+        /* ===== AJOUT BENI SNOUS — BADGE RUBAN NOIR NUIT 🌑 ===== */
+        .badge-var.badge-noirnuit {
+            background: linear-gradient(180deg, #46507a 0%, #232b4d 28%, #0d1226 55%, #232b4d 82%, #46507a 100%);
+            color: #e9ecff;
+            text-shadow: 0 1px 0 rgba(0, 0, 40, 0.65);
+            border: 1px solid #0a0e1f;
+            box-shadow: inset 0 1px 1px rgba(170, 180, 235, 0.35), inset 0 -1px 1px rgba(0, 0, 20, 0.6), 0 0 6px rgba(70, 80, 122, 0.65);
             opacity: 1;
             font-weight: 700;
         }
@@ -2607,7 +2619,7 @@
     </div>
 
  <!-- ════════════════════════════════════════════════════════════════
-     DICTIONNAIRES — 15 fichiers externes (toutes les variantes tamazight)
+     DICTIONNAIRES — 16 fichiers externes (toutes les variantes tamazight)
      Rif       : dico-old.js, dico1.js, dico2.js
      Chawi     : dico-chawi1.js, dico-chawi2.js
      Mozabite  : dico-moz1.js, dico-moz2.js, dico-moz3.js
@@ -2622,6 +2634,7 @@
      Canaries (Lanzarote) : dico-canaries.js (json « basic » → tableau js, 21 entrées) 🟦 ruban bleu ciel
      Tunisie (substrat amazigh) : dico-tunisie.js (MEJRISSI 2015 — 177 mots d'origine amazighe + 10 mots « souvent pris pour amazighes », dont barcha = beaucoup) 🩵 ruban turquoise
      Atlas  : dico-atlas.js (Zaouiat Ahansal, Haut Atlas — Atlas Cultural Foundation, « Tamazight-English Dictionary » p. 5-48, trad. fr. — 3 501 paires fr↔tz) 🍓 ruban framboise
+     Beni Snous : dico-benisnous.js (Tlemcen, Algérie + Iznacen/Zkara/Metmata/Figuig — DESTAING 1914 — 74 paires de base fr↔tz) 🌑 ruban noir nuit
      ════════════════════════════════════════════════════════════════ -->
 
 <script src="dico-old.js"></script>
@@ -2644,6 +2657,7 @@
 <script src="dico-canaries.js"></script>
 <script src="dico-tunisie.js"></script>
 <script src="dico-atlas.js"></script>   <!-- 🍓 Atlas  — Zaouiat Ahansal, Haut Atlas (Atlas Cultural Foundation — 3 501 paires fr↔tz) — ruban framboise -->
+<script src="dico-benisnous.js"></script>   <!-- 🌑 Beni Snous — Tlemcen, Algérie + Iznacen/Zkara/Metmata/Figuig (DESTAING 1914 — 74 paires de base fr↔tz) — ruban noir nuit -->
 <script src="i18n-ar.js"></script>   <!-- 🟩 Couche i18n FR→AR : glossaire + moteur + repli API MyMemory -->
 <script src="tts-ar.js"></script>   <!-- TTS arabe : prononciation des mots arabes (Web Speech API, hors-ligne) -->
 <script src="ar-input.js"></script>   <!-- 🟩 Saisie arabe : conversion AR→FR pour la recherche bidirectionnelle (ar-input.js) -->
@@ -3081,7 +3095,7 @@
                 container.innerHTML = this.favorites.map(item => {
                     const safeRif = safeJsParam(item.rif);
                     const displayRif = escapeHtml(item.rif);
-                    const badgeCls = (item.src && item.src.indexOf('Atlas ') !== -1) ? 'badge-var badge-atlas-framboise' : ((item.src && item.src.indexOf('Tunisie') !== -1) ? 'badge-var badge-tunisie' : ((item.src && item.src.indexOf('Atlas central') !== -1) ? 'badge-var badge-atlas' : ((item.src && item.src.indexOf('Zénaga') !== -1) ? 'badge-var badge-zenaga' : ((item.src && item.src.indexOf('Lanzarote') !== -1) ? 'badge-var badge-canaries' : 'badge-var'))));  // 🍓 framboise · 🩵 turquoise · 🩶 gris métallique · 🟨 or · 🟦 bleu ciel
+                    const badgeCls = (item.src && item.src.indexOf('Beni Snous') !== -1) ? 'badge-var badge-noirnuit' : ((item.src && item.src.indexOf('Atlas ') !== -1) ? 'badge-var badge-atlas-framboise' : ((item.src && item.src.indexOf('Tunisie') !== -1) ? 'badge-var badge-tunisie' : ((item.src && item.src.indexOf('Atlas central') !== -1) ? 'badge-var badge-atlas' : ((item.src && item.src.indexOf('Zénaga') !== -1) ? 'badge-var badge-zenaga' : ((item.src && item.src.indexOf('Lanzarote') !== -1) ? 'badge-var badge-canaries' : 'badge-var')))));  // 🌑 noir nuit · 🍓 framboise · 🩵 turquoise · 🩶 gris métallique · 🟨 or · 🟦 bleu ciel
                     const badgeHtml = item.src ? ` <span class="${badgeCls}">${escapeHtml(item.src)}</span>` : '';
                     return `
                     <div class="slider-item">
@@ -3149,7 +3163,7 @@
                     const safeRif = safeJsParam(item.rif);
                     const displayRif = escapeHtml(item.rif);
                     const isFav = FavoritesSystem.isFavorite(item.rif);
-                    const badgeCls = (item.src && item.src.indexOf('Atlas ') !== -1) ? 'badge-var badge-atlas-framboise' : ((item.src && item.src.indexOf('Tunisie') !== -1) ? 'badge-var badge-tunisie' : ((item.src && item.src.indexOf('Atlas central') !== -1) ? 'badge-var badge-atlas' : ((item.src && item.src.indexOf('Zénaga') !== -1) ? 'badge-var badge-zenaga' : ((item.src && item.src.indexOf('Lanzarote') !== -1) ? 'badge-var badge-canaries' : 'badge-var'))));  // 🍓 framboise · 🩵 turquoise · 🩶 gris métallique · 🟨 or · 🟦 bleu ciel
+                    const badgeCls = (item.src && item.src.indexOf('Beni Snous') !== -1) ? 'badge-var badge-noirnuit' : ((item.src && item.src.indexOf('Atlas ') !== -1) ? 'badge-var badge-atlas-framboise' : ((item.src && item.src.indexOf('Tunisie') !== -1) ? 'badge-var badge-tunisie' : ((item.src && item.src.indexOf('Atlas central') !== -1) ? 'badge-var badge-atlas' : ((item.src && item.src.indexOf('Zénaga') !== -1) ? 'badge-var badge-zenaga' : ((item.src && item.src.indexOf('Lanzarote') !== -1) ? 'badge-var badge-canaries' : 'badge-var')))));  // 🌑 noir nuit · 🍓 framboise · 🩵 turquoise · 🩶 gris métallique · 🟨 or · 🟦 bleu ciel
                     const badgeHtml = item.src ? ` <span class="${badgeCls}">${escapeHtml(item.src)}</span>` : '';
                     
                     return `
@@ -3489,6 +3503,25 @@
                             });
                         }
 
+                        // AJOUT : Dictionnaire BENI SNOUS — Tlemcen, Algérie + variantes du sud-est marocain
+                        // dico-benisnous.js : DICO_BENI_SNOUS = { meta, fr2tz: [[français, tamazight]], tz2fr: [[tamazight, français]] }
+                        // — E. DESTAING, « Dictionnaire français-berbère : dialecte des Beni Snous » (Paris, Leroux, 1914),
+                        // 74 paires de base fr↔tz (entrées OCR « épurées ») — ruban noir nuit 🌑 ;
+                        // la recherche de l'app tape sur « rif » ET « fr », donc une saisie française
+                        // ou tamazighte trouve l'entrée dans les deux sens.
+                        if (typeof DICO_BENI_SNOUS !== 'undefined' && DICO_BENI_SNOUS && Array.isArray(DICO_BENI_SNOUS.fr2tz)) {
+                            DICO_BENI_SNOUS.fr2tz.forEach(entBns => {
+                                if (entBns && entBns.length > 1) {
+                                    const tzBns = String(entBns[1] || "").trim();
+                                    const frBns = String(entBns[0] || "").trim();
+                                    if (tzBns && frBns) {
+                                        dicoArray.push({ rif: tzBns, fr: frBns, src: '🌑 Beni Snous' });
+                                        count++;
+                                    }
+                                }
+                            });
+                        }
+
                         this.dictionary = dicoArray;
                         this.totalWords = count;
                         this.isReady = true;
@@ -3615,14 +3648,14 @@
                 
                 chatBox.innerHTML = '';
                 const stats = izranWorker.getStats();
-                addBotMessage(`Azul ! 👋 Je suis Izran AI, traducteur local Tamazight.\n\n ✅ Worker offline actif (ID: ${stats.workerId})\n📚 ${stats.totalWords} mots chargés\n⚡ Mode hors-ligne\n🏷️ Chaque mot affiche sa variante : 🟢 Rif · 🟠 Chawi · 🔵 Mozabite · 🟣 Nefoussa · 🟤 Touareg · 🔴 Blidéen · 🌸 Tamazir't · 🤍 Siwi · ⚪ Tachelhit · 🟨 Zénaga · 🩶 Atlas central · 🟦 Canaria · 🍓 Atlas . 🩵 Tunisie\n📱 PWA prêt à être installé\n⭐ Ajoutez des mots aux favoris depuis les suggestions\n🎤 Cliquez sur le micro pour dicter en français\n\nCommencez à taper pour voir les suggestions ou demandez : *Comment on dit soleil ?*\n\n✍️ Vous pouvez aussi taper en Tifinagh (ⵜⴰⵎⴰⵣⵉⵖⵜ) !`);
+                addBotMessage(`Azul ! 👋 Je suis Izran AI, traducteur local Tamazight.\n\n ✅ Worker offline actif (ID: ${stats.workerId})\n📚 ${stats.totalWords} mots chargés\n⚡ Mode hors-ligne\n🏷️ Chaque mot affiche sa variante : 🟢 Rif · 🟠 Chawi · 🔵 Mozabite · 🟣 Nefoussa · 🟤 Touareg · 🔴 Blidéen · 🌸 Tamazir't · 🤍 Siwi · ⚪ Tachelhit · 🟨 Zénaga · 🩶 Atlas central · 🟦 Canaria · 🍓 Atlas . 🩵 Tunisie · 🌑 Beni Snous\n📱 PWA prêt à être installé\n⭐ Ajoutez des mots aux favoris depuis les suggestions\n🎤 Cliquez sur le micro pour dicter en français\n\nCommencez à taper pour voir les suggestions ou demandez : *Comment on dit soleil ?*\n\n✍️ Vous pouvez aussi taper en Tifinagh (ⵜⴰⵎⴰⵣⵉⵖⵜ) !`);
                 
                 document.getElementById('userInput').disabled = false;
                 document.getElementById('sendBtn').disabled = false;
                 document.getElementById('userInput').focus();
             } else {
                 chatBox.innerHTML = '';
-                addBotMessage(`❌ Erreur de chargement du dictionnaire: ${result.error || 'inconnue'}\n\nVérifiez que les 20 fichiers sont présents : dico1.js, dico2.js, dico-old.js, dico-chawi1.js, dico-chawi2.js, dico-moz1.js, dico-moz2.js, dico-moz3.js, dico-nafusa1.js, dico-touareg1.js, dico-touareg2.js, dico-blida.js, dico-tamazirt.js, dico-siwi.js, dico-tachelhit.js, dico-zenaga.js, dico-atlas-central.js, dico-canaries.js, dico-tunisie.js et dico-atlas.js.`);
+                addBotMessage(`❌ Erreur de chargement du dictionnaire: ${result.error || 'inconnue'}\n\nVérifiez que les 21 fichiers sont présents : dico1.js, dico2.js, dico-old.js, dico-chawi1.js, dico-chawi2.js, dico-moz1.js, dico-moz2.js, dico-moz3.js, dico-nafusa1.js, dico-touareg1.js, dico-touareg2.js, dico-blida.js, dico-tamazirt.js, dico-siwi.js, dico-tachelhit.js, dico-zenaga.js, dico-atlas-central.js, dico-canaries.js, dico-tunisie.js, dico-atlas.js et dico-benisnous.js.`);
             }
         }
 
@@ -3804,7 +3837,7 @@
                         const isFav = FavoritesSystem.isFavorite(res.rif);
                         const safeRif = safeJsParam(res.rif);
                         const displayRif = escapeHtml(res.rif);
-                        const badgeCls = (res.src && res.src.indexOf('Atlas ') !== -1) ? 'badge-var badge-atlas-framboise' : ((res.src && res.src.indexOf('Tunisie') !== -1) ? 'badge-var badge-tunisie' : ((res.src && res.src.indexOf('Atlas central') !== -1) ? 'badge-var badge-atlas' : ((res.src && res.src.indexOf('Zénaga') !== -1) ? 'badge-var badge-zenaga' : ((res.src && res.src.indexOf('Lanzarote') !== -1) ? 'badge-var badge-canaries' : 'badge-var'))));  // 🍓 framboise · 🩵 turquoise · 🩶 gris métallique · 🟨 or · 🟦 bleu ciel
+                        const badgeCls = (res.src && res.src.indexOf('Beni Snous') !== -1) ? 'badge-var badge-noirnuit' : ((res.src && res.src.indexOf('Atlas ') !== -1) ? 'badge-var badge-atlas-framboise' : ((res.src && res.src.indexOf('Tunisie') !== -1) ? 'badge-var badge-tunisie' : ((res.src && res.src.indexOf('Atlas central') !== -1) ? 'badge-var badge-atlas' : ((res.src && res.src.indexOf('Zénaga') !== -1) ? 'badge-var badge-zenaga' : ((res.src && res.src.indexOf('Lanzarote') !== -1) ? 'badge-var badge-canaries' : 'badge-var')))));  // 🌑 noir nuit · 🍓 framboise · 🩵 turquoise · 🩶 gris métallique · 🟨 or · 🟦 bleu ciel
                         const badge = res.src ? `<span class="${badgeCls}">${escapeHtml(res.src)}</span>` : '';
                         // BUG FIX : ne pas convertir en tifinagh si res.rif
                         // correspond au token saisi (mot français mal classé)
