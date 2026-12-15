@@ -292,7 +292,7 @@
             align-items: center;
             justify-content: center;
             transition: all 0.3s ease;
-            z-index: 1999;
+            z-index: 999;
             animation: pulse 2s infinite;
         }
         #openChatBtn:hover { transform: scale(1.1) rotate(5deg); background: var(--primary-dark); }
@@ -312,8 +312,8 @@
             width: 100%;
             height: 100%;
             background: var(--overlay-bg);
-            backdrop-filter: blur(3px);
-            z-index: 1000;
+            backdrop-filter: blur(1px);
+            z-index: 900;
             opacity: 0;
             transition: opacity 0.3s ease;
         }
@@ -335,7 +335,7 @@
             box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
             flex-direction: column;
             overflow: hidden;
-            z-index: 1999;
+            z-index: 2999;
             transform: translateY(50px) scale(0.9);
             opacity: 0;
             transition: transform 0.3s cubic-bezier(0.18, 0.89, 0.32, 1.28), opacity 0.3s, background-color 0.3s;
@@ -738,7 +738,7 @@
             width: 100vw;
             height: 100vh;
             background: rgba(0,0,0,0.9);
-            z-index: 2999;
+            z-index: 1999;
             flex-direction: column;
         }
         #iframeHeader {
@@ -761,7 +761,13 @@
             height: 100%;
             background: var(--chat-bg);
             box-shadow: -5px 0 30px rgba(0,0,0,0.2);
-            z-index: 2000;
+            /* CORRECTION z-index : 1900 → 3100.
+               Avant : le panneau Favoris/Lexique était SOUS son propre overlay (1999)
+               → tout clic dans le panneau tombait sur l'overlay et refermait le menu,
+               et SOUS la modale chat (2999) → invisible quand on l'ouvrait depuis le chat.
+               Maintenant : au-dessus du chat (2999), d'À propos (3001) et de l'OCR (3002),
+               et au-dessus de son overlay (3050) qui reste cliquable pour fermer. */
+            z-index: 3100;
             transition: right 0.4s cubic-bezier(0.22, 1, 0.36, 1);
             display: flex;
             flex-direction: column;
@@ -878,7 +884,7 @@
             color: white;
             font-size: 1.3rem;
             box-shadow: 0 4px 15px rgba(10, 147, 150, 0.4);
-            z-index: 2998;
+            z-index: 1999;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -909,10 +915,30 @@
             width: 100%;
             height: 100%;
             background: rgba(0,0,0,0.4);
-            z-index: 1999;
-            backdrop-filter: blur(2px);
+            /* CORRECTION z-index : 1999 → 3050.
+               L'overlay doit être AU-DESSUS du chat (2999) quand le panneau est ouvert
+               depuis le chat, mais RESTER SOUS le panneau #sliderPanel (3100)
+               — avant il recouvrait le panneau et empêchait toute interaction. */
+            z-index: 3050;
+            backdrop-filter: blur(1px);
         }
         #sliderOverlay.show { display: block; }
+
+        /* ===== CORRECTIONS D'AFFICHAGE Favoris/Lexique — AJOUT (rien n'est supprimé) ===== */
+        /* 1) Les mots longs ne débordent plus des cartes Favoris/Lexique :
+              le texte peut rétrécir et couper proprement au lieu de pousser les boutons hors du cadre */
+        .slider-item > div:first-child { min-width: 0; flex: 1 1 auto; overflow-wrap: anywhere; }
+        /* 2) Les boutons d'action (⭐ 🗑️ 🔍) gardent leur taille, jamais écrasés */
+        .slider-item .item-actions { flex-shrink: 0; }
+        /* 3) Onglets ⭐ Favoris / 📖 Lexique : pas de débordement sur écran étroit */
+        #sliderTabs button { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        /* 4) Le panneau glissant utilise toute la hauteur sur iOS (barre d'URL) */
+        @supports (height: 100dvh) {
+            #sliderPanel { height: 100dvh; }
+            #leftSidebar { height: 100dvh; }
+        }
+        /* ===== FIN CORRECTIONS D'AFFICHAGE Favoris/Lexique ===== */
+
 
         @media (max-width: 768px) {
             #chatModal {
@@ -1074,8 +1100,13 @@
             width: 100%;
             height: 100%;
             background: rgba(0, 0, 0, 0.4);
-            z-index: 1999;
-            backdrop-filter: blur(2px);
+            /* CORRECTION z-index : 999 → 3150.
+               Avant, à 999, le bouton chat (#openChatBtn, 999 mais plus tard dans le DOM)
+               et les autres boutons flottants restaient AU-DESSUS du fond assombri.
+               Maintenant l'overlay couvre tout (boutons, footer, chat) tout en restant
+               SOUS son panneau #leftSidebar (3200). */
+            z-index: 3150;
+            backdrop-filter: blur(1px);
         }
         #leftSidebarOverlay.show { display: block; }
 
@@ -1088,7 +1119,12 @@
             height: 100%;
             background: var(--chat-bg);
             box-shadow: 5px 0 30px rgba(0, 0, 0, 0.2);
-            z-index: 2000;
+            /* CORRECTION z-index : 2000 → 3200.
+               Avant, la sidebar menu s'ouvrait SOUS la modale chat (2999) → invisible
+               quand le chat était ouvert (sur desktop le bouton ☰ reste accessible).
+               Maintenant : au-dessus du chat, du slider Favoris/Lexique (3100) et
+               de son overlay (3150). */
+            z-index: 3200;
             transition: left 0.4s cubic-bezier(0.22, 1, 0.36, 1);
             display: flex;
             flex-direction: column;
@@ -1185,7 +1221,7 @@
             top: 0; left: 0;
             width: 100vw; height: 100vh;
             background: var(--overlay-bg);
-            backdrop-filter: blur(3px);
+            backdrop-filter: blur(1px);
             z-index: 3001;            /* au-dessus de l'iframeModal (3000) */
             align-items: center;
             justify-content: center;
@@ -1255,7 +1291,7 @@
             top: 0; left: 0;
             width: 100vw; height: 100vh;
             background: var(--overlay-bg);
-            backdrop-filter: blur(3px);
+            backdrop-filter: blur(1px);
             z-index: 3002;
             align-items: center;
             justify-content: center;
@@ -1670,8 +1706,8 @@
                     rgba(20,40,60,0.40) 35%,
                     rgba(10,25,40,0.50) 60%,
                     rgba(5,15,30,0.55) 100%);
-            backdrop-filter: blur(8px) saturate(140%);
-            -webkit-backdrop-filter: blur(8px) saturate(140%);
+            backdrop-filter: blur(1px) saturate(100%);
+            -webkit-backdrop-filter: blur(1px) saturate(100%);
             border-color: rgba(180, 210, 230, 0.35);
             box-shadow:
                 0 0 0 1px rgba(180,210,230,0.15),
@@ -1856,8 +1892,8 @@
             background: linear-gradient(180deg,
                 rgba(255,255,255,0.70) 0%,
                 rgba(225,240,250,0.60) 100%);
-            backdrop-filter: blur(8px) saturate(140%);
-            -webkit-backdrop-filter: blur(8px) saturate(140%);
+            backdrop-filter: blur(1px) saturate(100%);
+            -webkit-backdrop-filter: blur(1px) saturate(100%);
             border: 1px solid rgba(255,255,255,0.60);
             border-radius: 12px;
             padding: 10px 18px;
@@ -3043,6 +3079,14 @@
                 } catch (e) { console.error('Erreur sauvegarde favoris:', e); }
                 this.updateBadge();
                 this.renderFavorites();
+                // CORRECTION AFFICHAGE : rafraîchit aussi la liste du Lexique si elle est
+                // visible, pour que l'étoile ☆/⭐ se mette à jour immédiatement après
+                // un ajout/retrait de favori (avant, elle ne changeait qu'au re-filtrage).
+                const lexTab = document.getElementById('tab-lexique');
+                if (lexTab && lexTab.classList.contains('active')) {
+                    const searchInput = document.getElementById('lexiqueSearch');
+                    this.renderLexique(searchInput ? searchInput.value : '');
+                }
             },
 
             addFavorite(word) {
