@@ -13,7 +13,7 @@ Je suis fier de présenter **Izran AI**, un assistant intelligent **100% open so
 - 🌓 Thème clair/sombre
 
 ## 🔗 Liens
-- Site : https://ChatMBR.net/
+- Site : https://izrane.net/
 - - Code source : https://github.com/izrane/ai
 
 ## 🎯 Pourquoi c'est important ?
