@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1020">
+<meta name="description" content="API de traduction tamazight ↔ français — 44 016 entrées, 16 dialectes, 1 000 requêtes/jour par clé. Console de test, documentation et exemples de code.">
+<title>API Tamazight ↔ Français — izrane.net</title>
+<link rel="icon" href="data:,">
+<style>
+:root{
+  --bg:#0b1020; --bg2:#0d1428; --card:#121a33; --card2:#0f172d;
+  --line:rgba(148,163,184,.16); --line2:rgba(148,163,184,.28);
+  --txt:#e7ecf7; --muted:#94a3b8; --dim:#64748b;
+  --green:#22c55e; --orange:#f97316; --blue:#3b82f6; --violet:#a855f7;
+  --yellow:#eab308; --red:#f43f5e; --teal:#14b8a6; --indigo:#6366f1;
+  --mono:ui-monospace,'Cascadia Mono','JetBrains Mono',Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--txt);
+  font:16px/1.65 system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans SC',sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:#7fb2ff; text-decoration:none}
+a:hover{text-decoration:underline}
+::selection{background:rgba(59,130,246,.35)}
+
+/* ---------- entête ---------- */
+header{
+  position:sticky; top:0; z-index:50;
+  background:rgba(11,16,32,.82); backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.nav{max-width:1080px; margin:0 auto; padding:14px 22px; display:flex; align-items:center; gap:22px}
+.brand{font-weight:700; letter-spacing:.02em; white-space:nowrap}
+.brand .yaz{color:var(--green); margin-right:8px; font-weight:400}
+.nav .sp{flex:1}
+.nav a.lk{color:var(--muted); font-size:.92rem; white-space:nowrap}
+.nav a.lk:hover{color:var(--txt); text-decoration:none}
+@media(max-width:600px){
+  .nav{flex-wrap:wrap; row-gap:2px; padding:12px 16px}
+  .nav .sp{display:none}
+  .nav a.lk{margin-right:16px; font-size:.85rem}
+}
+
+/* ---------- sections ---------- */
+main{max-width:1080px; margin:0 auto; padding:0 22px}
+section{scroll-margin-top:84px}
+.hero{position:relative; padding:72px 0 44px; overflow:hidden}
+.hero .mark{
+  position:absolute; right:-30px; top:-40px; font-size:340px; line-height:1;
+  color:rgba(34,197,94,.06); pointer-events:none; user-select:none; font-weight:400;
+}
+.kicker{
+  display:inline-block; font-size:.8rem; letter-spacing:.14em; text-transform:uppercase;
+  color:var(--green); border:1px solid rgba(34,197,94,.35); border-radius:999px;
+  padding:4px 14px; margin-bottom:18px;
+}
+h1{font-size:clamp(1.9rem,4.5vw,3rem); line-height:1.15; margin:0 0 14px}
+h1 .amp{background:linear-gradient(90deg,var(--blue),var(--violet)); -webkit-background-clip:text; background-clip:text; color:transparent}
+.lead{color:var(--muted); max-width:640px; margin:0 0 28px; font-size:1.05rem}
+.stats{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+.stat{
+  background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px 18px;
+}
+.stat b{display:block; font-size:1.45rem; line-height:1.2}
+.stat span{color:var(--dim); font-size:.85rem}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+h2{font-size:1.55rem; margin:0 0 6px; padding-top:56px}
+h2 + p.sub{color:var(--muted); margin:0 0 24px}
+h3{font-size:1.08rem; margin:26px 0 10px}
+
+.card{
+  background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px;
+}
+
+/* ---------- console ---------- */
+.console{display:grid; grid-template-columns:1fr 1fr; gap:20px}
+@media(max-width:920px){.console{grid-template-columns:1fr}}
+label{display:block; font-size:.85rem; color:var(--muted); margin:14px 0 6px}
+label:first-child{margin-top:0}
+label .req{color:var(--orange)}
+input[type=text],input[type=password],input[type=number],select,textarea{
+  width:100%; background:var(--card2); border:1px solid var(--line2); color:var(--txt);
+  border-radius:10px; padding:10px 12px; font:inherit;
+}
+textarea{resize:vertical; min-height:64px}
+input:focus,select:focus,textarea:focus{outline:2px solid rgba(59,130,246,.5); border-color:transparent}
+.row2{display:grid; grid-template-columns:1fr 1fr; gap:12px}
+.row3{display:grid; grid-template-columns:1fr 1fr 84px; gap:12px}
+@media(max-width:560px){.row2,.row3{grid-template-columns:1fr}}
+.keyrow{display:flex; gap:10px}
+.keyrow input{flex:1}
+.tiny{font-size:.8rem; color:var(--dim)}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:8px}
+.chip{
+  background:var(--card2); border:1px solid var(--line2); color:var(--muted);
+  border-radius:999px; padding:4px 12px; font-size:.85rem; cursor:pointer; transition:.15s;
+}
+.chip:hover{color:var(--txt); border-color:var(--blue)}
+.btn{
+  display:inline-flex; align-items:center; gap:8px; cursor:pointer; border:none;
+  background:linear-gradient(90deg,var(--blue),var(--violet)); color:#fff;
+  font:inherit; font-weight:600; border-radius:10px; padding:11px 22px; transition:.15s;
+}
+.btn:hover{filter:brightness(1.12)}
+.btn:disabled{opacity:.55; cursor:wait}
+.btn.ghost{background:transparent; border:1px solid var(--line2); color:var(--muted); font-weight:400}
+.btn.ghost:hover{color:var(--txt); border-color:var(--blue)}
+.actions{display:flex; gap:12px; margin-top:18px; flex-wrap:wrap}
+
+.rbox{display:flex; flex-direction:column; gap:14px}
+.placeholder{
+  border:1px dashed var(--line2); border-radius:12px; color:var(--dim);
+  text-align:center; padding:38px 16px; font-size:.95rem;
+}
+.result-main{
+  background:var(--card2); border:1px solid var(--line); border-radius:14px; padding:18px 20px;
+}
+.result-main .big{font-size:1.9rem; line-height:1.25; word-break:break-word}
+.result-main .src{color:var(--muted); margin-top:4px}
+.tif{margin-top:10px; font-size:1.25rem; color:var(--teal); word-break:break-word}
+.tif small{color:var(--dim); font-size:.78rem; margin-left:8px}
+.badges{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px}
+.badge{border-radius:999px; padding:3px 11px; font-size:.78rem; border:1px solid var(--line2); color:var(--muted)}
+.badge.exact{color:#4ade80; border-color:rgba(74,222,128,.4); background:rgba(74,222,128,.08)}
+.badge.fuzzy{color:#fb923c; border-color:rgba(251,146,60,.4); background:rgba(251,146,60,.08)}
+.badge.dir{color:#93c5fd; border-color:rgba(147,197,253,.4); background:rgba(147,197,253,.08)}
+.badge.usage{color:#c4b5fd; border-color:rgba(196,181,253,.4); background:rgba(196,181,253,.08)}
+.others{border-top:1px solid var(--line); margin-top:14px; padding-top:12px}
+.others .t{color:var(--dim); font-size:.82rem; margin-bottom:8px}
+.orow{display:flex; align-items:baseline; gap:10px; padding:7px 0; border-bottom:1px dashed var(--line); flex-wrap:wrap}
+.orow:last-child{border-bottom:none}
+.orow .w{font-weight:600}
+.orow .m{color:var(--muted)}
+.orow .d{margin-left:auto}
+.errbox{
+  border:1px solid rgba(244,63,94,.45); background:rgba(244,63,94,.09);
+  border-radius:12px; padding:14px 16px; color:#fecdd3; font-size:.92rem;
+}
+.errbox.warn{border-color:rgba(251,191,36,.5); background:rgba(251,191,36,.08); color:#fde68a}
+.errbox b{display:block; margin-bottom:4px}
+.spin{
+  width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff;
+  border-radius:50%; animation:sp .7s linear infinite;
+}
+@keyframes sp{to{transform:rotate(360deg)}}
+details.raw{margin-top:2px}
+details.raw summary{cursor:pointer; color:var(--dim); font-size:.85rem}
+details.raw summary:hover{color:var(--muted)}
+pre.rawjson{
+  background:#0a0f1e; border:1px solid var(--line); border-radius:12px; padding:14px;
+  font:.8rem/1.5 var(--mono); overflow:auto; max-height:320px; color:#d6e2f5; margin:8px 0 0;
+}
+
+/* ---------- doc ---------- */
+table{width:100%; border-collapse:collapse; font-size:.92rem; margin:10px 0 6px}
+th,td{text-align:left; padding:9px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+th{color:var(--muted); font-weight:600; font-size:.82rem; text-transform:uppercase; letter-spacing:.06em}
+td code, p code, li code{background:var(--card2); border:1px solid var(--line); border-radius:6px; padding:1px 7px; font:.85em var(--mono); color:#a5d6ff; white-space:nowrap}
+.scrollx{overflow-x:auto}
+
+/* ---------- code ---------- */
+.codewrap{position:relative; margin:12px 0}
+.codewrap pre{
+  background:#0a0f1e; border:1px solid var(--line); border-radius:12px; padding:16px;
+  overflow-x:auto; font:.85rem/1.6 var(--mono); color:#d6e2f5; margin:0;
+}
+.copy-btn{
+  position:absolute; top:10px; right:10px; cursor:pointer;
+  background:rgba(148,163,184,.12); border:1px solid var(--line2); color:var(--muted);
+  border-radius:8px; padding:4px 12px; font:.75rem system-ui,sans-serif; transition:.15s;
+}
+.copy-btn:hover{color:#fff; border-color:var(--blue)}
+.tabs{display:flex; gap:8px; flex-wrap:wrap; margin-top:6px}
+.tab-btn{
+  cursor:pointer; background:var(--card2); border:1px solid var(--line2); color:var(--muted);
+  border-radius:9px; padding:7px 16px; font:.9rem system-ui,sans-serif;
+}
+.tab-btn.on{color:#fff; background:linear-gradient(90deg,rgba(59,130,246,.25),rgba(168,85,247,.25)); border-color:var(--blue)}
+.code-sample{display:none}
+.code-sample.on{display:block}
+
+.note{
+  border-left:3px solid var(--yellow); background:rgba(234,179,8,.07);
+  border-radius:0 10px 10px 0; padding:12px 16px; color:#fde68a; font-size:.9rem; margin:14px 0;
+}
+.note.blue{border-color:var(--blue); background:rgba(59,130,246,.08); color:#bfdbfe}
+
+footer{
+  border-top:1px solid var(--line); margin-top:70px; padding:26px 22px 40px;
+  color:var(--dim); font-size:.85rem; text-align:center;
+}
+footer a{color:var(--muted)}
+.toc{display:flex; flex-wrap:wrap; gap:10px; margin-top:24px}
+.toc a{
+  border:1px solid var(--line2); border-radius:999px; padding:6px 16px;
+  color:var(--muted); font-size:.9rem; transition:.15s;
+}
+.toc a:hover{color:#fff; border-color:var(--blue); text-decoration:none}
+[aria-live]::before{content:""}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} .spin{animation-duration:1.5s}}
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav">
+    <div class="brand"><span class="yaz">ⵣ</span>izrane <span style="color:var(--dim);font-weight:400">/ API</span></div>
+    <div class="sp"></div>
+    <a class="lk" href="#tester">Console</a>
+    <a class="lk" href="#doc">Documentation</a>
+    <a class="lk" href="#exemples">Exemples</a>
+    <a class="lk" href="#quota">Quota</a>
+  </nav>
+</header>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="mark">ⵣ</div>
+  <span class="kicker">v1.0.0 · JSON · CORS activé</span>
+  <h1>API de traduction <span class="amp">Tamazight</span> ↔ Français</h1>
+  <p class="lead">
+    Traduisez mots et expressions entre le français et le tamazight, sur un lexique de
+    44&nbsp;016 entrées couvrant 16 dialectes (rifain, chawi, mozabite, touareg…).
+    Une clé gratuite, 1&nbsp;000 requêtes par jour, aucune dépendance.
+  </p>
+  <div class="stats">
+    <div class="stat"><b id="stat-entries">44 016</b><span>entrées au lexique</span></div>
+    <div class="stat"><b id="stat-dialects">16</b><span>dialectes couverts</span></div>
+    <div class="stat"><b id="stat-quota">1 000</b><span>requêtes / jour / clé</span></div>
+    <div class="stat"><b id="stat-today">—</b><span>requêtes aujourd'hui</span></div>
+  </div>
+  <div class="toc">
+    <a href="#tester">Essayer maintenant</a>
+    <a href="#doc">Documentation</a>
+    <a href="#exemples">Code : curl, JS, PHP, Python</a>
+    <a href="#quota">Quota et erreurs</a>
+  </div>
+</section>
+
+<!-- ============ CONSOLE ============ -->
+<section id="tester">
+  <h2>Console de test</h2>
+  <p class="sub">Essayez l'API directement depuis cette page : vos appels sont réels et comptent dans votre quota.</p>
+  <div class="console">
+    <div class="card">
+      <label for="inp-key">Clé API <span class="req">*</span></label>
+      <div class="keyrow">
+        <input type="password" id="inp-key" placeholder="izr_live_…" autocomplete="off" spellcheck="false">
+        <button type="button" class="btn ghost" id="btn-key-toggle">Afficher</button>
+      </div>
+      <p class="tiny" style="margin-top:6px">
+        Les clés sont créées par l'administrateur de l'API
+        (<code>action=create_key&amp;token=…</code>) — contactez izrane.net pour obtenir la vôtre.
+      </p>
+
+      <label for="inp-q">Requête <span class="req">*</span> <span style="color:var(--dim)">(1 à 100 caractères — Ctrl+Entrée pour traduire)</span></label>
+      <textarea id="inp-q" maxlength="100" placeholder="ex. eau, lune, ayur, azul…"></textarea>
+      <div class="chips" id="chips-ex">
+        <button class="chip" data-q="eau" data-dir="auto">eau (fr)</button>
+        <button class="chip" data-q="lune" data-dir="auto">lune (fr)</button>
+        <button class="chip" data-q="ayur" data-dir="auto">ayur (tz)</button>
+        <button class="chip" data-q="azul" data-dir="auto">azul (tz)</button>
+        <button class="chip" data-q="aman" data-dir="tz->fr">aman (tz)</button>
+      </div>
+
+      <div class="row3">
+        <div>
+          <label for="sel-direction">Direction</label>
+          <select id="sel-direction">
+            <option value="auto">Détection automatique</option>
+            <option value="fr->tz">Français → Tamazight</option>
+            <option value="tz->fr">Tamazight → Français</option>
+          </select>
+        </div>
+        <div>
+          <label for="sel-dialect">Dialecte</label>
+          <select id="sel-dialect"></select>
+        </div>
+        <div>
+          <label for="inp-limit">Limite</label>
+          <input type="number" id="inp-limit" min="1" max="50" value="10">
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="btn-go">Traduire</button>
+        <button class="btn ghost" id="btn-sample">Voir un exemple de réponse</button>
+      </div>
+    </div>
+
+    <div class="card rbox" aria-live="polite">
+      <div class="placeholder" id="ph">Le résultat s'affichera ici.</div>
+      <div class="errbox" id="errbox" hidden></div>
+      <div id="out" hidden></div>
+      <details class="raw" id="rawwrap" hidden>
+        <summary>Réponse JSON brute</summary>
+        <pre class="rawjson" id="rawjson"></pre>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOCUMENTATION ============ -->
+<section id="doc">
+  <h2>Documentation</h2>
+  <p class="sub">Tout passe par une seule URL. Réponses JSON en UTF-8, CORS ouvert (<code>Access-Control-Allow-Origin: *</code>).</p>
+
+  <h3>Requête de base</h3>
+  <div class="codewrap"><button class="copy-btn">Copier</button><pre><code>GET https://melodyno.com/api/api.php?action=translate&amp;q=eau&amp;key=izr_live_VOTRE_CLE</code></pre></div>
+  <p class="tiny">En POST, le même endpoint accepte un corps JSON&nbsp;: <code>{"query":"eau","direction":"auto","limit":10}</code>.</p>
+
+  <h3>Authentification</h3>
+  <p>Deux méthodes, au choix&nbsp;:</p>
+  <table class="scrollx">
+    <tr><th>Méthode</th><th>Exemple</th><th>Recommandé pour</th></tr>
+    <tr><td>En-tête <code>Authorization</code></td><td><code>Authorization: Bearer izr_live_…</code></td><td>curl, PHP, Python, serveurs</td></tr>
+    <tr><td>Paramètre d'URL <code>&amp;key=</code></td><td><code>…&amp;action=translate&amp;q=eau&amp;key=izr_live_…</code></td><td>navigateur, JavaScript côté client</td></tr>
+  </table>
+  <p class="tiny">Chaque clé commence par <code>izr_live_</code>. Elle n'est affichée qu'une seule fois à sa création&nbsp;; seule son empreinte SHA-256 est conservée.</p>
+
+  <h3>Paramètres de <code>translate</code></h3>
+  <table class="scrollx">
+    <tr><th>Paramètre</th><th>Valeurs</th><th>Défaut</th></tr>
+    <tr><td><code>q</code> <span style="color:var(--orange)">(requis)</span></td><td>texte à traduire, 1 à 100 caractères (ou <code>query</code> en POST)</td><td>—</td></tr>
+    <tr><td><code>direction</code></td><td><code>auto</code> (détecte le sens) · <code>fr-&gt;tz</code> · <code>tz-&gt;fr</code></td><td><code>auto</code></td></tr>
+    <tr><td><code>dialect</code></td><td><code>all</code> ou un des 16 dialectes (ex. <code>rifain</code>, <code>chawi</code>, <code>mzab</code>)</td><td><code>all</code></td></tr>
+    <tr><td><code>limit</code></td><td>1 à 50 résultats</td><td><code>10</code></td></tr>
+  </table>
+  <p class="tiny">La recherche combine correspondance exacte, préfixe et recherche floue (distance ≤ 2)&nbsp;: <code>eauxx</code> trouve quand même «&nbsp;eau&nbsp;».</p>
+
+  <h3>Réponse (200)</h3>
+  <div class="codewrap"><button class="copy-btn">Copier</button><pre><code>{
+  "query": "eau",
+  "direction": "fr-&gt;tz",
+  "count": 1,
+  "results": [
+    {
+      "fr": "eau",
+      "tamazight": "aman",
+      "variants": ["aman"],
+      "dialect": "rifain",
+      "tifinagh": "ⴰⵎⴰⵏ",
+      "tifinaghSource": "lexique",
+      "category": null,
+      "notes": null,
+      "source": null,
+      "score": 1,
+      "matchType": "exact"
+    }
+  ],
+  "availableDialects": ["ancien", "atlas-central", "beni-snous", "blida", "canaries", "chawi", "mzab", "nafusa", "rifain", "sened", "siwi", "standard", "tachelhit", "touareg", "tunisie", "zenaga"],
+  "usage": { "used": 1, "limit": 1000, "remaining": 999 }
+}</code></pre></div>
+  <p class="tiny"><code>matchType</code> vaut <code>exact</code> (exacte ou préfixe) ou <code>fuzzy</code> (approximative)&nbsp;; <code>tifinaghSource</code> indique si l'écriture tifinagh vient du lexique ou d'une translittération automatique. Aucune correspondance → <code>count: 0</code> avec <code>results: []</code> (code 200 normal).</p>
+
+  <h3>Autres endpoints publics</h3>
+  <table class="scrollx">
+    <tr><th>Endpoint</th><th>Role</th><th>Clé</th></tr>
+    <tr><td><code>?action=stats</code></td><td>statistiques publiques (entrées, dialectes, requêtes du jour)</td><td>non requise</td></tr>
+    <tr><td><code>?action=doc</code></td><td>documentation JSON auto-générée</td><td>non requise</td></tr>
+  </table>
+
+  <h3>Endpoints d'administration <span style="color:var(--dim);font-size:.85rem">(jeton admin requis, à ne pas exposer)</span></h3>
+  <table class="scrollx">
+    <tr><th>Endpoint</th><th>Action</th></tr>
+    <tr><td><code>?action=create_key&amp;token=T&amp;name=N</code></td><td>crée une clé API (affichée une seule fois)</td></tr>
+    <tr><td><code>?action=list_keys&amp;token=T</code></td><td>liste les clés et leur usage du jour</td></tr>
+    <tr><td><code>?action=revoke_key&amp;token=T&amp;id=N</code></td><td>révoque une clé (403 pour les futurs appels)</td></tr>
+    <tr><td><code>?action=setup&amp;token=T</code> / <code>?action=import&amp;token=T</code></td><td>installation des tables et import du lexique</td></tr>
+  </table>
+</section>
+
+<!-- ============ EXEMPLES ============ -->
+<section id="exemples">
+  <h2>Exemples de code</h2>
+  <p class="sub">Copiez, remplacez <code>izr_live_VOTRE_CLE</code> par votre clé, c'est tout.</p>
+  <div class="tabs" id="tabs">
+    <button class="tab-btn on" data-lang="curl">curl</button>
+    <button class="tab-btn" data-lang="js">JavaScript</button>
+    <button class="tab-btn" data-lang="php">PHP</button>
+    <button class="tab-btn" data-lang="py">Python</button>
+  </div>
+
+  <div class="code-sample on" data-lang="curl">
+    <div class="codewrap"><button class="copy-btn">Copier</button><pre><code>curl -s "https://melodyno.com/api/api.php?action=translate&amp;q=eau&amp;limit=5" \
+     -H "Authorization: Bearer izr_live_VOTRE_CLE"</code></pre></div>
+  </div>
+  <div class="code-sample" data-lang="js">
+    <div class="codewrap"><button class="copy-btn">Copier</button><pre><code>// Navigateur ou Node 18+
+const url = "https://melodyno.com/api/api.php?action=translate"
+          + "&amp;q=" + encodeURIComponent("eau")
+          + "&amp;key=" + "izr_live_VOTRE_CLE";
+
+const res = await fetch(url);
+const data = await res.json();
+console.log(data.results[0].tamazight);   // "aman"
+console.log(data.results[0].tifinagh);    // "ⴰⵎⴰⵏ"
+console.log(data.usage.remaining);        // requêtes restantes aujourd'hui</code></pre></div>
+  </div>
+  <div class="code-sample" data-lang="php">
+    <div class="codewrap"><button class="copy-btn">Copier</button><pre><code>&lt;?php
+$key = 'izr_live_VOTRE_CLE';
+
+$ch = curl_init('https://melodyno.com/api/api.php?action=translate&amp;q=' . urlencode('eau'));
+curl_setopt_array($ch, [
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_HTTPHEADER      =&gt; ["Authorization: Bearer {$key}"],
+]);
+
+$data = json_decode(curl_exec($ch), true);
+echo $data['results'][0]['tamazight'] ?? '-';   // aman</code></pre></div>
+  </div>
+  <div class="code-sample" data-lang="py">
+    <div class="codewrap"><button class="copy-btn">Copier</button><pre><code>import requests
+
+KEY = "izr_live_VOTRE_CLE"
+r = requests.get(
+    "https://melodyno.com/api/api.php",
+    params={"action": "translate", "q": "eau", "limit": 5},
+    headers={"Authorization": f"Bearer {KEY}"},
+    timeout=10,
+)
+data = r.json()
+print(data["results"][0]["tamazight"])   # aman
+print(data["usage"]["remaining"])        # quota restant</code></pre></div>
+  </div>
+</section>
+
+<!-- ============ QUOTA / ERREURS ============ -->
+<section id="quota">
+  <h2>Quota et erreurs</h2>
+  <p class="sub">1 000 requêtes par clé et par jour. Chaque réponse renvoie aussi les en-têtes <code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code> et <code>X-RateLimit-Reset</code>.</p>
+  <div class="note">
+    <b>Limites dépassées&nbsp;?</b> Au-delà de 1&nbsp;000 requêtes, l'API renvoie <code>429 quota_exceeded</code> avec un en-tête
+    <code>Retry-After</code>. Le compteur remet à zéro à minuit UTC, soit 01&nbsp;h 00 au Maroc.
+  </div>
+
+  <h3>Codes d'erreur</h3>
+  <table class="scrollx">
+    <tr><th>HTTP</th><th>Code JSON</th><th>Signification</th></tr>
+    <tr><td>400</td><td><code>missing_query</code></td><td>paramètre <code>q</code> absent ou vide</td></tr>
+    <tr><td>400</td><td><code>invalid_dialect</code></td><td>dialecte inconnu (la réponse liste <code>availableDialects</code>)</td></tr>
+    <tr><td>401</td><td><code>missing_key</code></td><td>aucune clé fournie</td></tr>
+    <tr><td>401</td><td><code>invalid_key</code></td><td>clé inconnue</td></tr>
+    <tr><td>403</td><td><code>revoked_key</code></td><td>clé révoquée par l'administrateur</td></tr>
+    <tr><td>429</td><td><code>quota_exceeded</code></td><td>quota du jour atteint (+ <code>Retry-After</code>, champ <code>reset</code>)</td></tr>
+    <tr><td>500</td><td><code>db_connection</code></td><td>erreur côté serveur (base de données)</td></tr>
+  </table>
+</section>
+
+</main>
+
+<footer>
+  ⵣ izrane.net — API de traduction tamazight ↔ français · hébergée sur melodyno.com<br>
+  Données&nbsp;: lexique <a href="https://github.com/izrane/ai" rel="noopener">github.com/izrane/ai</a> (CC0 1.0) · © <span id="year">2026</span> izrane.net
+</footer>
+
+<script>
+'use strict';
+/* =====================================================================
+ *  CONFIGURATION — c'est le seul bloc à éditer.
+ *
+ *  endpoints : l'API essaie la 1re URL, puis bascule sur la 2e en cas
+ *              d'échec (DNS, protection anti-bot…). Vous pouvez les
+ *              inverser ou n'en garder qu'une.
+ *  demoKey   : laissez vide → le visiteur saisit sa propre clé.
+ *              Collez ici une clé de démonstration si vous voulez que
+ *              la page fonctionne immédiatement pour vos visiteurs
+ *              (attention : elle publiera votre quota à tous).
+ * ===================================================================== */
+const API_CONFIG = {
+  endpoints: [
+    'https://melodyno.com/api/api.php',
+    'https://api.melodyno.com/api.php'
+  ],
+  demoKey: '',
+  timeoutMs: 12000
+};
+
+const LS_KEY = 'izrane.apiKey';
+const $ = (id) => document.getElementById(id);
+
+const DIALECTS = [
+  ['all',            'Tous les dialectes'],
+  ['rifain',         'Rifain (Rif)'],
+  ['chawi',          'Chawi (Aurès)'],
+  ['mzab',           "Mozabite (M'Zab)"],
+  ['touareg',        'Touareg'],
+  ['tachelhit',      'Tachelhit (Souss)'],
+  ['atlas-central',  'Atlas central'],
+  ['blida',          'Blida'],
+  ['nafusa',         'Nafusa'],
+  ['zenaga',         'Zenaga'],
+  ['siwi',           'Siwi (Siwa)'],
+  ['sened',          'Sened'],
+  ['tunisie',        'Tunisie'],
+  ['beni-snous',     'Beni Snous'],
+  ['canaries',       'Canaries'],
+  ['standard',       'Standard'],
+  ['ancien',         'Ancien']
+];
+
+const MSG_CHALLENGE =
+  "L'hébergeur de l'API a renvoyé une page de vérification anti-bot au lieu du JSON. " +
+  "Essayez de recharger la page, ou ouvrez l'URL de l'API directement dans un onglet pour valider la vérification, puis revenez ici. " +
+  "Si le problème persiste, l'administrateur doit demander à Hostino d'exempter l'API de la protection anti-bot (Imunify360).";
+const MSG_BLOCKED =
+  "L'hébergeur a bloqué la requête (protection anti-bot Imunify360). " +
+  "L'administrateur de l'API doit demander à Hostino de mettre le chemin de l'API sur liste blanche. " +
+  "En attendant, l'API reste utilisable depuis un serveur (curl, PHP, Python) si l'IP est autorisée.";
+const MSG_UNEXPECTED = "Réponse inattendue du serveur (ni JSON valide, ni erreur connue). Réessayez plus tard.";
+
+const ERR_FRIENDLY = {
+  missing_key:     "Clé API manquante : collez votre clé izr_live_… dans le champ « Clé API ».",
+  invalid_key:     "Clé API inconnue. Vérifiez la valeur : elle commence par izr_live_ et a été affichée une seule fois à sa création.",
+  revoked_key:     "Cette clé a été révoquée par l'administrateur de l'API.",
+  missing_query:   "Requête vide : saisissez un mot ou une courte phrase (1 à 100 caractères).",
+  invalid_dialect: "Dialecte inconnu : choisissez-en un dans la liste déroulante.",
+  db_connection:   "Erreur côté serveur : connexion à la base de données impossible (temporaire, réessayez).",
+  admin_disabled:  "Fonction d'administration désactivée côté serveur (jeton non configuré)."
+};
+
+/* ------------------------------------------------------------------ */
+/*  Initialisation                                                     */
+/* ------------------------------------------------------------------ */
+
+function init() {
+  // dialectes
+  const sel = $('sel-dialect');
+  for (const [slug, label] of DIALECTS) {
+    const o = document.createElement('option');
+    o.value = slug; o.textContent = label;
+    sel.appendChild(o);
+  }
+  // clé mémorisée
+  const saved = localStorage.getItem(LS_KEY);
+  if (saved) $('inp-key').value = saved;
+  else if (API_CONFIG.demoKey) $('inp-key').value = API_CONFIG.demoKey;
+
+  $('year').textContent = new Date().getFullYear();
+
+  $('btn-go').addEventListener('click', translate);
+  $('btn-sample').addEventListener('click', showSample);
+  $('btn-key-toggle').addEventListener('click', () => {
+    const k = $('inp-key');
+    k.type = k.type === 'password' ? 'text' : 'password';
+    $('btn-key-toggle').textContent = k.type === 'password' ? 'Afficher' : 'Masquer';
+  });
+  $('inp-q').addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') { e.preventDefault(); translate(); }
+  });
+  document.querySelectorAll('#chips-ex .chip').forEach((c) => {
+    c.addEventListener('click', () => {
+      $('inp-q').value = c.dataset.q;
+      if (c.dataset.dir) $('sel-direction').value = c.dataset.dir;
+      translate();
+    });
+  });
+  // copie
+  document.querySelectorAll('.copy-btn').forEach((b) => {
+    b.addEventListener('click', () => {
+      const pre = b.parentElement.querySelector('pre');
+      if (!pre) return;
+      copyText(pre.textContent, b);
+    });
+  });
+  // onglets
+  document.querySelectorAll('#tabs .tab-btn').forEach((t) => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('#tabs .tab-btn').forEach((x) => x.classList.toggle('on', x === t));
+      const lang = t.dataset.lang;
+      document.querySelectorAll('.code-sample').forEach((s) => s.classList.toggle('on', s.dataset.lang === lang));
+    });
+  });
+  loadStats();
+}
+
+function copyText(text, btn) {
+  const done = () => {
+    const old = btn.textContent;
+    btn.textContent = 'Copié !';
+    setTimeout(() => { btn.textContent = old; }, 1400);
+  };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+  } else fallbackCopy(text, done);
+}
+function fallbackCopy(text, done) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed'; ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  try { document.execCommand('copy'); } catch (e) { /* noop */ }
+  document.body.removeChild(ta);
+  done();
+}
+
+/* ------------------------------------------------------------------ */
+/*  Requête                                                            */
+/* ------------------------------------------------------------------ */
+
+function fetchTimeout(url) {
+  const ctl = new AbortController();
+  const t = setTimeout(() => ctl.abort(), API_CONFIG.timeoutMs);
+  return fetch(url, { signal: ctl.signal }).finally(() => clearTimeout(t));
+}
+
+function setBusy(b) {
+  $('btn-go').disabled = b;
+  if (b) {
+    hideOutputs();
+    $('ph').hidden = false;
+    $('ph').innerHTML = '<span style="display:inline-flex;align-items:center;gap:10px"><span class="spin"></span> Traduction en cours…</span>';
+  }
+}
+
+function hideOutputs() {
+  ['out', 'errbox', 'rawwrap'].forEach((id) => { $(id).hidden = true; });
+  $('ph').hidden = true;
+}
+
+function showError(msg, kind) {
+  hideOutputs();
+  const box = $('errbox');
+  box.className = 'errbox' + (kind === 'warn' ? ' warn' : '');
+  box.innerHTML = '<b>' + (kind === 'warn' ? "Service momentanément indisponible" : "Erreur") + '</b>';
+  box.appendChild(document.createTextNode(msg));
+  box.hidden = false;
+}
+
+async function translate() {
+  hideOutputs();
+  const q = $('inp-q').value.trim();
+  if (!q) { showError('Saisissez un mot ou une courte phrase (1 à 100 caractères).'); return; }
+  const key = ($('inp-key').value.trim() || API_CONFIG.demoKey).trim();
+  if (!key) { showError("Clé API requise : collez votre clé izr_live_… dans le champ « Clé API »."); return; }
+  localStorage.setItem(LS_KEY, key);
+
+  const dir = $('sel-direction').value;
+  const dia = $('sel-dialect').value;
+  const lim = Math.min(Math.max(parseInt($('inp-limit').value, 10) || 10, 1), 50);
+
+  setBusy(true);
+  let lastErr = null;
+
+  for (const base of API_CONFIG.endpoints) {
+    let url = base + '?action=translate'
+      + '&q=' + encodeURIComponent(q)
+      + '&direction=' + encodeURIComponent(dir)
+      + '&limit=' + lim
+      + '&key=' + encodeURIComponent(key);
+    if (dia && dia !== 'all') url += '&dialect=' + encodeURIComponent(dia);
+
+    try {
+      const resp = await fetchTimeout(url);
+      const ct = (resp.headers.get('content-type') || '').toLowerCase();
+      const text = await resp.text();
+
+      // page HTML au lieu de JSON → vérification anti-bot de l'hébergeur
+      if (ct.indexOf('html') !== -1 || /^\s*<!doctype/i.test(text)) {
+        lastErr = MSG_CHALLENGE; continue;
+      }
+
+      let data = null;
+      try { data = JSON.parse(text); } catch (e) { lastErr = MSG_UNEXPECTED; continue; }
+
+      if (!resp.ok) {
+        if (data && data.error) {
+          if (resp.status === 403 && /imunify360/i.test(text)) { lastErr = MSG_BLOCKED; continue; }
+          apiError(data, resp.status);
+          setBusy(false);
+          return;
+        }
+        if (resp.status === 403 && /imunify360/i.test(text)) { lastErr = MSG_BLOCKED; continue; }
+        lastErr = 'Erreur HTTP ' + resp.status + (data && data.message ? ' — ' + data.message : '');
+        continue;
+      }
+
+      renderResults(data);
+      setBusy(false);
+      return;
+    } catch (e) {
+      lastErr = (e && e.name === 'AbortError')
+        ? "Délai dépassé (" + Math.round(API_CONFIG.timeoutMs / 1000) + " s) en appelant " + base
+        : "Impossible de joindre " + base + " (réseau ou DNS).";
+    }
+  }
+  showError(lastErr || MSG_UNEXPECTED, 'warn');
+  setBusy(false);
+}
+
+function apiError(data, status) {
+  const code = data.error || '';
+  let msg = ERR_FRIENDLY[code] || data.message || ('Erreur ' + status + (code ? ' (' + code + ')' : ''));
+  if (code === 'quota_exceeded') {
+    msg = "Quota du jour atteint (" + ((data.usage && data.usage.limit) || 1000) + " requêtes). "
+        + "Réinitialisation à minuit UTC (01 h 00 au Maroc)"
+        + (data.reset ? " — " + data.reset + "." : ".");
+  }
+  if (code === 'invalid_dialect' && Array.isArray(data.availableDialects)) {
+    msg += " Dialectes disponibles : " + data.availableDialects.join(', ') + ".";
+  }
+  showError(msg);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Rendu des résultats                                                */
+/* ------------------------------------------------------------------ */
+
+const DIALECT_COLORS = ['#22c55e', '#f97316', '#3b82f6', '#a855f7', '#eab308', '#14b8a6', '#f43f5e', '#6366f1'];
+function diaColor(slug) {
+  let h = 0;
+  for (let i = 0; i < slug.length; i++) h = ((h * 31) + slug.charCodeAt(i)) >>> 0;
+  return DIALECT_COLORS[h % DIALECT_COLORS.length];
+}
+function diaBadge(slug) {
+  const b = document.createElement('span');
+  b.className = 'badge d';
+  const c = diaColor(slug);
+  b.style.color = c;
+  b.style.borderColor = c + '55';
+  b.style.background = c + '14';
+  b.textContent = slug;
+  return b;
+}
+
+function badge(txt, cls) {
+  const b = document.createElement('span');
+  b.className = 'badge' + (cls ? ' ' + cls : '');
+  b.textContent = txt;
+  return b;
+}
+
+function renderResults(data) {
+  hideOutputs();
+  const out = $('out');
+  out.innerHTML = '';
+
+  if (!data.count || !data.results || !data.results.length) {
+    const p = document.createElement('div');
+    p.className = 'result-main';
+    const t = document.createElement('div');
+    t.style.fontWeight = '600';
+    t.textContent = 'Aucune correspondance pour « ' + (data.query || '') + ' ».';
+    const s = document.createElement('div');
+    s.className = 'src';
+    s.textContent = "Essayez un mot plus court, un singulier, ou passez la recherche en mode flou en modifiant légèrement l'orthographe.";
+    p.appendChild(t); p.appendChild(s);
+    out.appendChild(p);
+  } else {
+    const r = data.results[0];
+    const frToTz = data.direction === 'fr->tz';
+    const main = frToTz ? r.tamazight : r.fr;
+    const src = frToTz ? r.fr : r.tamazight;
+
+    const card = document.createElement('div');
+    card.className = 'result-main';
+
+    const big = document.createElement('div');
+    big.className = 'big';
+    big.textContent = main;
+    card.appendChild(big);
+
+    const sc = document.createElement('div');
+    sc.className = 'src';
+    sc.textContent = (frToTz ? 'français : ' : 'tamazight : ') + src;
+    card.appendChild(sc);
+
+    if (r.tifinagh) {
+      const tf = document.createElement('div');
+      tf.className = 'tif';
+      tf.textContent = r.tifinagh;
+      const lab = document.createElement('small');
+      lab.textContent = '(tifinagh — ' + (r.tifinaghSource === 'lexique' ? 'lexique' : 'translittération') + ')';
+      tf.appendChild(lab);
+      card.appendChild(tf);
+    }
+
+    const badges = document.createElement('div');
+    badges.className = 'badges';
+    badges.appendChild(badge('correspondance ' + (r.matchType === 'fuzzy' ? 'floue' : 'exacte'), r.matchType === 'fuzzy' ? 'fuzzy' : 'exact'));
+    if (typeof r.score === 'number') badges.appendChild(badge('score ' + r.score));
+    if (r.dialect) badges.appendChild(diaBadge(r.dialect));
+    badges.appendChild(badge('direction ' + data.direction, 'dir'));
+    card.appendChild(badges);
+
+    const variants = (r.variants || []).filter((v) => v && v !== main && v !== src);
+    if (variants.length) {
+      const v = document.createElement('div');
+      v.className = 'src';
+      v.textContent = 'Variantes : ' + variants.join(' · ');
+      card.appendChild(v);
+    }
+    if (r.notes) {
+      const n = document.createElement('div');
+      n.className = 'src';
+      n.textContent = 'Note : ' + r.notes;
+      card.appendChild(n);
+    }
+    out.appendChild(card);
+
+    if (data.count > 1) {
+      const oth = document.createElement('div');
+      oth.className = 'others';
+      const t = document.createElement('div');
+      t.className = 't';
+      t.textContent = 'Autres résultats (' + (data.count - 1) + ')';
+      oth.appendChild(t);
+      for (let i = 1; i < data.results.length; i++) {
+        const rr = data.results[i];
+        const row = document.createElement('div');
+        row.className = 'orow';
+        const w = document.createElement('span');
+        w.className = 'w';
+        w.textContent = frToTz ? rr.tamazight : rr.fr;
+        const m = document.createElement('span');
+        m.className = 'm';
+        m.textContent = frToTz ? rr.fr : rr.tamazight;
+        row.appendChild(w); row.appendChild(m);
+        if (rr.dialect) row.appendChild(diaBadge(rr.dialect));
+        oth.appendChild(row);
+      }
+      out.appendChild(oth);
+    }
+  }
+
+  if (data.usage) {
+    const u = document.createElement('div');
+    u.className = 'badges';
+    u.appendChild(badge("requêtes aujourd'hui : " + data.usage.used + ' / ' + (data.usage.limit || 1000), 'usage'));
+    if (typeof data.usage.remaining === 'number') u.appendChild(badge(data.usage.remaining + ' restantes', 'usage'));
+    out.appendChild(u);
+  }
+
+  $('rawjson').textContent = JSON.stringify(data, null, 2);
+  out.hidden = false;
+  $('rawwrap').hidden = false;
+}
+
+function showSample() {
+  hideOutputs();
+  const sample = {
+    query: 'eau',
+    direction: 'fr->tz',
+    count: 1,
+    results: [{
+      fr: 'eau',
+      tamazight: 'aman',
+      variants: ['aman'],
+      dialect: 'rifain',
+      tifinagh: 'ⴰⵎⴰⵏ',
+      tifinaghSource: 'lexique',
+      category: null,
+      notes: null,
+      source: null,
+      score: 1,
+      matchType: 'exact'
+    }],
+    availableDialects: ['ancien', 'atlas-central', 'beni-snous', 'blida', 'canaries', 'chawi', 'mzab', 'nafusa', 'rifain', 'sened', 'siwi', 'standard', 'tachelhit', 'touareg', 'tunisie', 'zenaga'],
+    usage: { used: 1, limit: 1000, remaining: 999 }
+  };
+  renderResults(sample);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Statistiques publiques (sans clé) pour les compteurs du haut       */
+/* ------------------------------------------------------------------ */
+
+async function loadStats() {
+  const base = API_CONFIG.endpoints[0];
+  try {
+    const resp = await fetchTimeout(base + '?action=stats');
+    const ct = (resp.headers.get('content-type') || '').toLowerCase();
+    if (ct.indexOf('json') === -1) return;   // anti-bot ou erreur → valeurs statiques
+    const d = await resp.json();
+    if (d && d.entries) {
+      $('stat-entries').textContent = String(d.entries.total).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
+      $('stat-dialects').textContent = d.entries.dialectCount;
+    }
+    if (d && typeof d.requestsToday === 'number') {
+      $('stat-today').textContent = String(d.requestsToday);
+    }
+  } catch (e) { /* silencieux : les valeurs statiques restent affichées */ }
+}
+
+init();
+</script>
+</body>
+</html>
