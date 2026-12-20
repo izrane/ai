@@ -142,7 +142,11 @@ input:focus,select:focus,textarea:focus{outline:2px solid rgba(59,130,246,.5); b
   border-radius:12px; padding:14px 16px; color:#fecdd3; font-size:.92rem;
 }
 .errbox.warn{border-color:rgba(251,191,36,.5); background:rgba(251,191,36,.08); color:#fde68a}
-.errbox b{display:block; margin-bottom:4px}
+.okbox{
+  border:1px solid rgba(34,197,94,.5); background:rgba(34,197,94,.09);
+  border-radius:12px; padding:14px 16px; color:#bbf7d0; font-size:.92rem;
+}
+.errbox b,.okbox b{display:block; margin-bottom:4px}
 .spin{
   width:16px; height:16px; border:2px solid rgba(255,255,255,.3); border-top-color:#fff;
   border-radius:50%; animation:sp .7s linear infinite;
@@ -212,6 +216,7 @@ footer a{color:var(--muted)}
     <div class="brand"><span class="yaz">ⵣ</span>izrane <span style="color:var(--dim);font-weight:400">/ API</span></div>
     <div class="sp"></div>
     <a class="lk" href="#tester">Console</a>
+    <a class="lk" href="#obtenir">Clé gratuite</a>
     <a class="lk" href="#doc">Documentation</a>
     <a class="lk" href="#exemples">Exemples</a>
     <a class="lk" href="#quota">Quota</a>
@@ -228,7 +233,7 @@ footer a{color:var(--muted)}
   <p class="lead">
     Traduisez mots et expressions entre le français et le tamazight, sur un lexique de
     44&nbsp;016 entrées couvrant 16 dialectes (rifain, chawi, mozabite, touareg…).
-    Une clé gratuite, 1&nbsp;000 requêtes par jour, aucune dépendance.
+    Clé gratuite envoyée par e-mail, 1&nbsp;000 requêtes par jour, aucune dépendance.
   </p>
   <div class="stats">
     <div class="stat"><b id="stat-entries">44 016</b><span>entrées au lexique</span></div>
@@ -238,6 +243,7 @@ footer a{color:var(--muted)}
   </div>
   <div class="toc">
     <a href="#tester">Essayer maintenant</a>
+    <a href="#obtenir">Clé gratuite par e-mail</a>
     <a href="#doc">Documentation</a>
     <a href="#exemples">Code : curl, JS, PHP, Python</a>
     <a href="#quota">Quota et erreurs</a>
@@ -256,8 +262,7 @@ footer a{color:var(--muted)}
         <button type="button" class="btn ghost" id="btn-key-toggle">Afficher</button>
       </div>
       <p class="tiny" style="margin-top:6px">
-        Les clés sont créées par l'administrateur de l'API
-        (<code>action=create_key&amp;token=…</code>) — contactez izrane.net pour obtenir la vôtre.
+        Pas encore de clé ? <a href="#obtenir">Recevez-la par e-mail en 1 minute</a>.
       </p>
 
       <label for="inp-q">Requête <span class="req">*</span> <span style="color:var(--dim)">(1 à 100 caractères — Ctrl+Entrée pour traduire)</span></label>
@@ -307,13 +312,37 @@ footer a{color:var(--muted)}
   </div>
 </section>
 
+<!-- ============ CLE PAR E-MAIL ============ -->
+<section id="obtenir">
+  <h2>Obtenir une clé gratuite</h2>
+  <p class="sub">Votre clé <code>izr_live_…</code> est générée immédiatement et envoyée par e-mail.
+  1&nbsp;000 requêtes/jour par clé, 2 clés maximum par e-mail et par jour. La clé n'est affichée qu'une seule fois, dans l'e-mail.</p>
+  <div class="card" style="max-width:580px">
+    <label for="inp-email">Votre adresse e-mail <span class="req">*</span></label>
+    <input type="email" id="inp-email" placeholder="vous@exemple.com" autocomplete="email" spellcheck="false">
+    <label for="inp-name">Nom du projet / pseudonyme (facultatif)</label>
+    <input type="text" id="inp-name" maxlength="100" placeholder="ex. appli-mobile, site-école…">
+    <!-- champ piège à robots : laissez-le vide, ne le supprimez pas -->
+    <input type="text" id="inp-hp" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;height:0;width:0;opacity:0">
+    <div class="actions">
+      <button class="btn" id="btn-key">Recevoir ma clé par e-mail</button>
+    </div>
+    <div class="okbox" id="key-ok" hidden></div>
+    <div class="errbox" id="key-err" hidden></div>
+    <p class="tiny" style="margin-top:12px">
+      En demandant une clé, vous acceptez un usage raisonnable du service.
+      E-mails envoyés depuis <code>api@melodyno.com</code> — ajoutez-le à vos contacts pour éviter le dossier spam.
+    </p>
+  </div>
+</section>
+
 <!-- ============ DOCUMENTATION ============ -->
 <section id="doc">
   <h2>Documentation</h2>
   <p class="sub">Tout passe par une seule URL. Réponses JSON en UTF-8, CORS ouvert (<code>Access-Control-Allow-Origin: *</code>).</p>
 
   <h3>Requête de base</h3>
-  <div class="codewrap"><button class="copy-btn">Copier</button><pre><code>GET https://melodyno.com/api/api.php?action=translate&amp;q=eau&amp;key=izr_live_VOTRE_CLE</code></pre></div>
+  <div class="codewrap"><button class="copy-btn">Copier</button><pre><code>GET https://api.melodyno.com/api.php?action=translate&amp;q=eau&amp;key=izr_live_VOTRE_CLE</code></pre></div>
   <p class="tiny">En POST, le même endpoint accepte un corps JSON&nbsp;: <code>{"query":"eau","direction":"auto","limit":10}</code>.</p>
 
   <h3>Authentification</h3>
@@ -363,6 +392,7 @@ footer a{color:var(--muted)}
   <h3>Autres endpoints publics</h3>
   <table class="scrollx">
     <tr><th>Endpoint</th><th>Role</th><th>Clé</th></tr>
+    <tr><td><code>?action=request_key&amp;email=vous@exemple.com</code></td><td>génère une clé et l'envoie par e-mail (2 clés/jour/e-mail, 10/jour/IP)</td><td>non requise</td></tr>
     <tr><td><code>?action=stats</code></td><td>statistiques publiques (entrées, dialectes, requêtes du jour)</td><td>non requise</td></tr>
     <tr><td><code>?action=doc</code></td><td>documentation JSON auto-générée</td><td>non requise</td></tr>
   </table>
@@ -389,12 +419,12 @@ footer a{color:var(--muted)}
   </div>
 
   <div class="code-sample on" data-lang="curl">
-    <div class="codewrap"><button class="copy-btn">Copier</button><pre><code>curl -s "https://melodyno.com/api/api.php?action=translate&amp;q=eau&amp;limit=5" \
+    <div class="codewrap"><button class="copy-btn">Copier</button><pre><code>curl -s "https://api.melodyno.com/api.php?action=translate&amp;q=eau&amp;limit=5" \
      -H "Authorization: Bearer izr_live_VOTRE_CLE"</code></pre></div>
   </div>
   <div class="code-sample" data-lang="js">
     <div class="codewrap"><button class="copy-btn">Copier</button><pre><code>// Navigateur ou Node 18+
-const url = "https://melodyno.com/api/api.php?action=translate"
+const url = "https://api.melodyno.com/api.php?action=translate"
           + "&amp;q=" + encodeURIComponent("eau")
           + "&amp;key=" + "izr_live_VOTRE_CLE";
 
@@ -408,7 +438,7 @@ console.log(data.usage.remaining);        // requêtes restantes aujourd'hui</co
     <div class="codewrap"><button class="copy-btn">Copier</button><pre><code>&lt;?php
 $key = 'izr_live_VOTRE_CLE';
 
-$ch = curl_init('https://melodyno.com/api/api.php?action=translate&amp;q=' . urlencode('eau'));
+$ch = curl_init('https://api.melodyno.com/api.php?action=translate&amp;q=' . urlencode('eau'));
 curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER =&gt; true,
     CURLOPT_HTTPHEADER      =&gt; ["Authorization: Bearer {$key}"],
@@ -422,7 +452,7 @@ echo $data['results'][0]['tamazight'] ?? '-';   // aman</code></pre></div>
 
 KEY = "izr_live_VOTRE_CLE"
 r = requests.get(
-    "https://melodyno.com/api/api.php",
+    "https://api.melodyno.com/api.php",
     params={"action": "translate", "q": "eau", "limit": 5},
     headers={"Authorization": f"Bearer {KEY}"},
     timeout=10,
@@ -451,6 +481,10 @@ print(data["usage"]["remaining"])        # quota restant</code></pre></div>
     <tr><td>401</td><td><code>invalid_key</code></td><td>clé inconnue</td></tr>
     <tr><td>403</td><td><code>revoked_key</code></td><td>clé révoquée par l'administrateur</td></tr>
     <tr><td>429</td><td><code>quota_exceeded</code></td><td>quota du jour atteint (+ <code>Retry-After</code>, champ <code>reset</code>)</td></tr>
+    <tr><td>400</td><td><code>invalid_email</code></td><td>adresse e-mail invalide (demande de clé)</td></tr>
+    <tr><td>429</td><td><code>email_limit</code></td><td>maximum de clés demandées avec cet e-mail aujourd'hui (2/jour)</td></tr>
+    <tr><td>429</td><td><code>ip_limit</code></td><td>trop de demandes depuis cette connexion (10/jour)</td></tr>
+    <tr><td>500</td><td><code>mail_failed</code></td><td>envoi de l'e-mail impossible (réessayez plus tard)</td></tr>
     <tr><td>500</td><td><code>db_connection</code></td><td>erreur côté serveur (base de données)</td></tr>
   </table>
 </section>
@@ -477,8 +511,8 @@ print(data["usage"]["remaining"])        # quota restant</code></pre></div>
  * ===================================================================== */
 const API_CONFIG = {
   endpoints: [
-    'https://melodyno.com/api/api.php',
-    'https://api.melodyno.com/api.php'
+    'https://api.melodyno.com/api.php',
+    'https://melodyno.com/api/api.php'
   ],
   demoKey: '',
   timeoutMs: 12000
@@ -524,7 +558,11 @@ const ERR_FRIENDLY = {
   missing_query:   "Requête vide : saisissez un mot ou une courte phrase (1 à 100 caractères).",
   invalid_dialect: "Dialecte inconnu : choisissez-en un dans la liste déroulante.",
   db_connection:   "Erreur côté serveur : connexion à la base de données impossible (temporaire, réessayez).",
-  admin_disabled:  "Fonction d'administration désactivée côté serveur (jeton non configuré)."
+  admin_disabled:  "Fonction d'administration désactivée côté serveur (jeton non configuré).",
+  invalid_email:   "Adresse e-mail invalide : vérifiez sa forme (ex. vous@exemple.com).",
+  email_limit:     "Vous avez déjà demandé le maximum de clés pour cet e-mail aujourd'hui (2/jour). Réessayez demain.",
+  ip_limit:        "Trop de demandes depuis votre connexion aujourd'hui. Réessayez demain.",
+  mail_failed:     "L'e-mail n'a pas pu être envoyé (souci temporaire côté serveur). Réessayez dans quelques minutes."
 };
 
 /* ------------------------------------------------------------------ */
@@ -562,6 +600,10 @@ function init() {
       if (c.dataset.dir) $('sel-direction').value = c.dataset.dir;
       translate();
     });
+  });
+  $('btn-key').addEventListener('click', requestKey);
+  $('inp-email').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); requestKey(); }
   });
   // copie
   document.querySelectorAll('.copy-btn').forEach((b) => {
@@ -636,6 +678,42 @@ function showError(msg, kind) {
   box.hidden = false;
 }
 
+/* Appel API avec bascule automatique sur les endpoints de secours.
+   Renvoie {ok, status, data} ou lève {bot:true,msg} / {net:true,msg}. */
+async function apiGet(params) {
+  const qs = Object.keys(params)
+    .filter((k) => params[k] !== '' && params[k] !== null && params[k] !== undefined)
+    .map((k) => k + '=' + encodeURIComponent(String(params[k])))
+    .join('&');
+  let lastErr = null;
+  for (const base of API_CONFIG.endpoints) {
+    try {
+      const resp = await fetchTimeout(base + '?' + qs);
+      const ct = (resp.headers.get('content-type') || '').toLowerCase();
+      const text = await resp.text();
+
+      // page HTML au lieu de JSON → vérification anti-bot de l'hébergeur
+      if (ct.indexOf('html') !== -1 || /^\s*<!doctype/i.test(text)) {
+        throw { bot: true, msg: MSG_CHALLENGE };
+      }
+
+      let data = null;
+      try { data = JSON.parse(text); } catch (e) { lastErr = MSG_UNEXPECTED; continue; }
+
+      if (!resp.ok && resp.status === 403 && /imunify360/i.test(text)) {
+        throw { bot: true, msg: MSG_BLOCKED };
+      }
+      return { ok: resp.ok, status: resp.status, data: data };
+    } catch (e) {
+      if (e && e.bot) throw e;
+      lastErr = (e && e.name === 'AbortError')
+        ? "Délai dépassé (" + Math.round(API_CONFIG.timeoutMs / 1000) + " s) en appelant " + base
+        : "Impossible de joindre " + base + " (réseau ou DNS).";
+    }
+  }
+  throw { net: true, msg: lastErr || MSG_UNEXPECTED };
+}
+
 async function translate() {
   hideOutputs();
   const q = $('inp-q').value.trim();
@@ -644,57 +722,75 @@ async function translate() {
   if (!key) { showError("Clé API requise : collez votre clé izr_live_… dans le champ « Clé API »."); return; }
   localStorage.setItem(LS_KEY, key);
 
-  const dir = $('sel-direction').value;
+  const params = {
+    action: 'translate',
+    q: q,
+    direction: $('sel-direction').value,
+    limit: Math.min(Math.max(parseInt($('inp-limit').value, 10) || 10, 1), 50),
+    key: key
+  };
   const dia = $('sel-dialect').value;
-  const lim = Math.min(Math.max(parseInt($('inp-limit').value, 10) || 10, 1), 50);
+  if (dia && dia !== 'all') params.dialect = dia;
 
   setBusy(true);
-  let lastErr = null;
-
-  for (const base of API_CONFIG.endpoints) {
-    let url = base + '?action=translate'
-      + '&q=' + encodeURIComponent(q)
-      + '&direction=' + encodeURIComponent(dir)
-      + '&limit=' + lim
-      + '&key=' + encodeURIComponent(key);
-    if (dia && dia !== 'all') url += '&dialect=' + encodeURIComponent(dia);
-
-    try {
-      const resp = await fetchTimeout(url);
-      const ct = (resp.headers.get('content-type') || '').toLowerCase();
-      const text = await resp.text();
-
-      // page HTML au lieu de JSON → vérification anti-bot de l'hébergeur
-      if (ct.indexOf('html') !== -1 || /^\s*<!doctype/i.test(text)) {
-        lastErr = MSG_CHALLENGE; continue;
-      }
-
-      let data = null;
-      try { data = JSON.parse(text); } catch (e) { lastErr = MSG_UNEXPECTED; continue; }
-
-      if (!resp.ok) {
-        if (data && data.error) {
-          if (resp.status === 403 && /imunify360/i.test(text)) { lastErr = MSG_BLOCKED; continue; }
-          apiError(data, resp.status);
-          setBusy(false);
-          return;
-        }
-        if (resp.status === 403 && /imunify360/i.test(text)) { lastErr = MSG_BLOCKED; continue; }
-        lastErr = 'Erreur HTTP ' + resp.status + (data && data.message ? ' — ' + data.message : '');
-        continue;
-      }
-
-      renderResults(data);
-      setBusy(false);
-      return;
-    } catch (e) {
-      lastErr = (e && e.name === 'AbortError')
-        ? "Délai dépassé (" + Math.round(API_CONFIG.timeoutMs / 1000) + " s) en appelant " + base
-        : "Impossible de joindre " + base + " (réseau ou DNS).";
+  try {
+    const r = await apiGet(params);
+    if (!r.ok && r.data && r.data.error) {
+      apiError(r.data, r.status);
+    } else {
+      renderResults(r.data);
     }
+  } catch (e) {
+    showError(e.msg || MSG_UNEXPECTED, (e.bot || e.net) ? 'warn' : undefined);
   }
-  showError(lastErr || MSG_UNEXPECTED, 'warn');
   setBusy(false);
+}
+
+/* Demande de clé envoyée par e-mail (endpoint public request_key) */
+function keyMsg(kind, title, text) {
+  const okb = $('key-ok'), errb = $('key-err');
+  okb.hidden = kind !== 'ok';
+  errb.hidden = kind === 'ok';
+  errb.className = kind === 'warn' ? 'errbox warn' : 'errbox';
+  const box = kind === 'ok' ? okb : errb;
+  box.innerHTML = '<b>' + title + '</b>';
+  box.appendChild(document.createTextNode(text));
+}
+
+async function requestKey() {
+  const email = $('inp-email').value.trim();
+  if (!email) { keyMsg('err', 'Erreur', "Saisissez votre adresse e-mail."); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    keyMsg('err', 'Erreur', "Cette adresse e-mail semble invalide (ex. attendu : vous@exemple.com).");
+    return;
+  }
+  const btn = $('btn-key');
+  btn.disabled = true;
+  btn.textContent = 'Envoi en cours…';
+  $('key-ok').hidden = true;
+  $('key-err').hidden = true;
+  try {
+    const r = await apiGet({
+      action: 'request_key',
+      email: email,
+      name: $('inp-name').value.trim(),
+      website: $('inp-hp').value
+    });
+    if (r.ok) {
+      $('inp-email').value = '';
+      $('inp-name').value = '';
+      keyMsg('ok', 'Clé envoyée !',
+        r.data.message || ("Vérifiez votre boîte " + email + " (et le dossier spam)."));
+    } else {
+      const d = r.data || {};
+      keyMsg('err', 'Erreur',
+        ERR_FRIENDLY[d.error] || d.message || ('Erreur ' + r.status + ' — réessayez.'));
+    }
+  } catch (e) {
+    keyMsg('warn', 'Service momentanément indisponible', e.msg || MSG_UNEXPECTED);
+  }
+  btn.disabled = false;
+  btn.textContent = 'Recevoir ma clé par e-mail';
 }
 
 function apiError(data, status) {
